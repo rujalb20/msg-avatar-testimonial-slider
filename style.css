@@ -1,0 +1,412 @@
+:root {
+    --bg-primary: #f0eaf4;
+    --bg-secondary: #ffffff;
+    --text-main: #30213d;
+    --text-muted: #827587;
+    --accent-color: #e47760;
+    --font-heading: 'Lora', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --border-radius: 1.25rem;
+    --box-shadow: 0 18px 45px -12px rgba(31, 36, 33, 0.06);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(228, 119, 96, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(48, 33, 61, 0.06), transparent 50%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+}
+.testimonial-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.section-heading {
+  text-align: left;
+  max-width: 680px;
+  margin: 0 0 3.75rem;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #E47760;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #30213D;
+  margin-bottom: 0.85rem;
+}
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.testimonial-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #30213D;
+  border-radius: 24px;
+  border: none;
+  box-shadow: 0 24px 60px -15px rgba(48, 33, 61, 0.28);
+  padding: 60px 55px;
+  text-align: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.testimonial-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px -15px rgba(48, 33, 61, 0.36);
+}
+.quote-box {
+  position: relative;
+  padding: 2.5rem 4rem 0.75rem;
+  margin-bottom: 2.75rem;
+}
+.quote-svg {
+  position: absolute;
+  width: 4.5rem;
+  height: 3.75rem;
+  color: #E47760;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.quote-svg-open {
+  top: -0.25rem;
+  left: 0.25rem;
+}
+.quote-svg-close {
+  bottom: 5.5rem;
+  right: 0.25rem;
+}
+.quote-stroke {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 0;
+}
+.quote-box.animate .quote-stroke {
+  stroke-dashoffset: 220;
+  animation: drawQuoteStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.quote-box.animate .quote-svg-close .quote-stroke {
+  animation-delay: 0.18s;
+}
+@keyframes drawQuoteStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.testimonial-quote {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  max-width: 680px;
+  margin: 0 0 2.5rem;
+}
+.customer-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #E47760;
+  font-size: 1.05rem;
+  margin-bottom: 1.1rem;
+  min-height: 1.35rem;
+}
+.customer-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+.customer-company {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D8CADD;
+}
+.avatar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 0.85rem 0.5rem;
+}
+.avatar-btn {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.58;
+  transform: scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+.avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.avatar-btn.active {
+  opacity: 1;
+  transform: scale(1.18);
+  border-color: #30213D;
+  box-shadow: 0 0 0 2px #E47760, 0 8px 20px -4px rgba(228, 119, 96, 0.4);
+}
+.testimonial-quote,
+.customer-info {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.testimonial-quote.fade-out,
+.customer-info.fade-out {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.testimonial-quote.fade-in,
+.customer-info.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+}
+.avatar-btn:not(.active):not(:disabled):hover {
+  opacity: 0.92;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px rgba(228, 119, 96, 0.45);
+}
+.avatar-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+.avatar-btn.active:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
+}
+.avatar-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  filter: grayscale(100%);
+}
+@media (max-width: 1024px) {
+  main {
+    padding: 3rem 1.5rem;
+  }
+  .section-heading {
+    margin-bottom: 3rem;
+  }
+  .testimonial-container {
+    padding: 48px 42px;
+  }
+}
+@media (max-width: 768px) {
+  main {
+    padding: 2.25rem 1.25rem;
+  }
+  .section-heading {
+    margin-bottom: 2.5rem;
+  }
+  .section-title {
+    font-size: 2.25rem;
+  }
+  .testimonial-container {
+    padding: 40px 28px;
+  }
+  .quote-box {
+    padding: 1.75rem 2.25rem 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .quote-svg {
+    width: 3.35rem;
+    height: 2.75rem;
+  }
+  .testimonial-quote {
+    font-size: 1.3rem;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .avatar-nav {
+    gap: 0.9rem;
+  }
+  .avatar-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+@media (max-width: 600px) {
+  .quote-box {
+    padding: 1.5rem 0.75rem 0.25rem;
+  }
+  .quote-svg {
+    width: 2.85rem;
+    height: 2.35rem;
+  }
+  .quote-svg-close {
+    bottom: 5.5rem;
+  }
+  .avatar-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.95rem 1rem;
+  }
+  .avatar-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .avatar-btn {
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 480px) {
+  main {
+    padding: 1.5rem 0.85rem;
+  }
+  .section-heading {
+    margin-bottom: 2rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+  }
+  .section-title {
+    font-size: 1.85rem;
+  }
+  .section-subtitle {
+    font-size: 0.88rem;
+  }
+  .testimonial-container {
+    padding: 32px 20px 28px;
+    border-radius: 20px;
+  }
+  .quote-box {
+    padding: 1.4rem 0.35rem 0.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .quote-svg {
+    width: 2.4rem;
+    height: 2rem;
+  }
+  .quote-svg-close {
+    bottom: 5.75rem;
+  }
+  .testimonial-quote {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  .customer-name {
+    font-size: 1.15rem;
+  }
+  .customer-company {
+    font-size: 0.78rem;
+  }
+  .avatar-nav {
+    gap: 0.8rem;
+    padding: 0.9rem 0.75rem;
+  }
+  .avatar-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+html,
+.avatar-nav {
+scroll-behavior: auto;
+}
+.quote-box.animate .quote-stroke {
+animation: none;
+stroke-dashoffset: 0;
+}
+.testimonial-container,
+.avatar-btn,
+.testimonial-quote,
+.customer-info {
+transition: none;
+}
+.testimonial-container:hover {
+transform: none;
+}
+.testimonial-quote.fade-out,
+.customer-info.fade-out,
+.testimonial-quote.fade-in,
+.customer-info.fade-in {
+transform: none;
+}
+.avatar-btn:not(.active):not(:disabled):hover {
+transform: none;
+}
+}
